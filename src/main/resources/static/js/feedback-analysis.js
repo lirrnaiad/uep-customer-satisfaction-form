@@ -79,10 +79,11 @@ async function loadCategoryChart(data) {
             categoryChartInstance = null; // Reset the instance to avoid reuse
         }
 
-        // const ctx = document.getElementById('categoryChart').getContext('2d');
+        const CANVAS_WIDTH = 800; // Set a fixed width for the canvas
+        const CANVAS_HEIGHT = 400; // Set a fixed height for the canvas
         const canvas = document.getElementById('categoryChart');
-        canvas.width = 800; // Set width
-        canvas.height = 400; // Set height
+        canvas.width = CANVAS_WIDTH;
+        canvas.height = CANVAS_HEIGHT;
 
         const ctx = canvas.getContext('2d');
         categoryChartInstance = new Chart(ctx, {
