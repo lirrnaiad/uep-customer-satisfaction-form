@@ -10,7 +10,7 @@ async function filterFeedback() {
 
         const filters = {
             divisionOffice: division,
-            clientType: clientType,
+            clientType: clientType, // Empty value will be handled as unfiltered
             startDate: startDate,
             endDate: endDate
         };
