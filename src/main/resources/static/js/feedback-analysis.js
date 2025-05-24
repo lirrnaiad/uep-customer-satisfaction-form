@@ -53,9 +53,10 @@ async function resetFilters() {
         const questionData = await questionResponse.json();
         loadQuestionChart(questionData);
 
-        const feedbackResponse = await fetch('/api/analysis/all');
+        const filters = {}; // Empty filters to fetch all feedback entries
+        const feedbackResponse = await fetch(`/api/analysis/filter?${new URLSearchParams(filters)}`);
         const feedbackData = await feedbackResponse.json();
-        loadFeedbackTable(); // Reload table with all feedback entries
+        loadFeedbackTable(filters); // Reload table with all feedback entries
         document.getElementById('totalEntries').textContent = feedbackData.length;
     } catch (error) {
         console.error('Error resetting filters:', error);
