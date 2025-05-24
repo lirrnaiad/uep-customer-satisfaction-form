@@ -1,0 +1,122 @@
+package edu.uep.customersatisfactionform.service.impl;
+
+import edu.uep.customersatisfactionform.model.FeedbackEntry;
+import edu.uep.customersatisfactionform.model.Response;
+import edu.uep.customersatisfactionform.repository.FeedbackEntryRepository;
+import edu.uep.customersatisfactionform.service.AnalysisService;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintWriter;
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
+
+@Service
+public class AnalysisServiceImpl implements AnalysisService {
+
+    private final FeedbackEntryRepository feedbackEntryRepository;
+
+    public AnalysisServiceImpl(FeedbackEntryRepository feedbackEntryRepository) {
+        this.feedbackEntryRepository = feedbackEntryRepository;
+    }
+
+    @Override
+    public List<FeedbackEntry> getAllFeedback() {
+        return feedbackEntryRepository.findAll();
+    }
+
+    @Override
+    public List<FeedbackEntry> filterFeedback(String divisionOffice, String clientType, LocalDate startDate, LocalDate endDate) {
+        return feedbackEntryRepository.findAll().stream()
+                .filter(entry ->
+                        (divisionOffice == null || divisionOffice.trim().isEmpty() ||
+                                entry.getDivisionOffice().equalsIgnoreCase(divisionOffice.trim())) &&
+                                (clientType == null || clientType.trim().isEmpty() ||
+                                        entry.getClientType().equalsIgnoreCase(clientType.trim())) &&
+                                (startDate == null || !entry.getDateSubmitted().isBefore(startDate)) &&
+                                (endDate == null || !entry.getDateSubmitted().isAfter(endDate))
+                )
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public Map<String, Object> getAnalytics() {
+        List<FeedbackEntry> feedbackEntries = feedbackEntryRepository.findAll();
+        double averageScore = feedbackEntries.stream()
+                .flatMap(entry -> entry.getResponses().stream())
+                .mapToInt(response -> response.getScore())
+                .average()
+                .orElse(0.0);
+
+        Map<String, Object> analytics = new HashMap<>();
+        analytics.put("totalEntries", feedbackEntries.size());
+        analytics.put("averageScore", averageScore);
+        return analytics;
+    }
+
+    @Override
+    public Map<String, Double> getAverageScorePerCategory() {
+        Map<String, Double> categoryScores = new HashMap<>();
+        List<FeedbackEntry> feedbackEntries = feedbackEntryRepository.findAll();
+
+        feedbackEntries.stream()
+                .flatMap(entry -> entry.getResponses().stream())
+                .collect(Collectors.groupingBy(
+                        response -> response.getQuestion().getCategory().getName(),
+                        Collectors.averagingInt(Response::getScore)
+                ))
+                .forEach(categoryScores::put);
+
+        return categoryScores;
+    }
+
+    @Override
+    public Map<String, Double> getAverageScorePerQuestion() {
+        Map<String, Double> questionScores = new HashMap<>();
+        List<FeedbackEntry> feedbackEntries = feedbackEntryRepository.findAll();
+
+        feedbackEntries.stream()
+                .flatMap(entry -> entry.getResponses().stream())
+                .collect(Collectors.groupingBy(
+                        response -> response.getQuestion().getText(),
+                        Collectors.averagingInt(Response::getScore)
+                ))
+                .forEach(questionScores::put);
+
+        return questionScores;
+    }
+
+    @Override
+    public ResponseEntity<byte[]> exportData(String format) {
+        List<FeedbackEntry> feedbackEntries = feedbackEntryRepository.findAll();
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+
+        if ("csv".equalsIgnoreCase(format)) {
+            try (PrintWriter writer = new PrintWriter(outputStream)) {
+                writer.println("Date Submitted,Division Office,Client Type,Average Score");
+                for (FeedbackEntry entry : feedbackEntries) {
+                    double averageScore = entry.getResponses().stream()
+                            .mapToInt(response -> response.getScore())
+                            .average()
+                            .orElse(0.0);
+                    writer.printf("%s,%s,%s,%.2f%n",
+                            entry.getDateSubmitted(),
+                            entry.getDivisionOffice(),
+                            entry.getClientType(),
+                            averageScore);
+                }
+            }
+        } else if ("pdf".equalsIgnoreCase(format)) {
+            // Add PDF generation logic here (e.g., using iText or Apache PDFBox)
+        }
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=feedback." + format)
+                .contentType("csv".equalsIgnoreCase(format) ? MediaType.TEXT_PLAIN : MediaType.APPLICATION_PDF)
+                .body(outputStream.toByteArray());
+    }
+}

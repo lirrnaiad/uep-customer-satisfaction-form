@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Analysis</title>
+    <link rel="stylesheet" href="/css/feedback-analysis.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="/js/feedback-analysis.js" defer></script>
+</head>
+<body>
+
+<!-- Header Logo and text -->
+<div class="header">
+    <img src="/img/UEPLogo.png" alt="UEP Logo" class="logo title">
+    <b class="text-title">UEP Feedback Form</b>
+</div>
+
+<!-- Form Container -->
+<div class="form-box">
+
+    <!-- Blue Form Header -->
+    <div class="form-header">
+        Analysis Overview
+    </div>
+
+    <!-- Form Body -->
+    <div class="form-body">
+        <div>
+            <label for="division">Division/Office:</label>
+            <input type="text" id="division">
+            <label for="clientType">Client Type:</label>
+            <select id="clientType">
+                <option value="Internal">Internal</option>
+                <option value="External">External</option>
+            </select>
+            <label for="startDate">Start Date:</label>
+            <input type="date" id="startDate">
+            <label for="endDate">End Date:</label>
+            <input type="date" id="endDate">
+            <button onclick="filterFeedback()">Filter</button>
+        </div>
+        <div id="totalEntriesContainer">
+            <div id="totalEntriesLabel">Total Entries:</div>
+            <div id="totalEntries">0</div>
+        </div>
+        <div>
+            <h2>Average Score per Category</h2>
+            <canvas id="categoryChart"></canvas>
+        </div>
+        <div>
+            <h2>Average Score Per Question</h2>
+            <div id="questionChartsContainer"></div>
+        </div>
+        <div>
+            <h2>Feedback Suggestions</h2>
+            <table id="feedbackTable" border="1" style="width: 100%; text-align: left; border-collapse: collapse;">
+                <thead>
+                <tr>
+                    <th>Service Requested</th>
+                    <th>Suggestion</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Rows will be dynamically added here -->
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <button onclick="exportData('csv')">Export CSV</button>
+            <button onclick="exportData('pdf')">Export PDF</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* Base styles */
+body {
+    margin: 0;
+    font-family: 'Times New Roman',sans-serif;
+    background-color: #fefbee;
+}
+
+/* Header section */
+.header {
+    background-color: #2f3e87;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 5px solid #f3f35f;
+}
+
+.header .logo {
+    height: 50px;
+    margin-right: 15px;
+}
+
+.header .text-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.text-title{
+    font-size: 24px;
+    color: #ffffff;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Form container */
+.form-box {
+    background-color: white;
+    max-width: 600px;
+    margin: 30px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* Header text inside the form */
+.form-header {
+    background-color: #2f3e87;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Page indicator */
+.page-indicator {
+    background-color: #ffff99;
+    padding: 8px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+/* Form body */
+.form-body {
+    padding: 20px;
+    background-color: #ededed;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.required {
+    color: red;
+    font-weight: normal;
+}
+
+input[type="text"], input[type="date"], input[type="tel"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+select {
+    padding: 6px;
+    margin-right: 5px;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.radio-group label {
+    font-weight: normal;
+}
+
+.clear-link {
+    margin-top: 10px;
+    text-align: right;
+    font-size: 14px;
+}
+
+.clear-link a {
+    color: #2f3e87;
+    text-decoration: none;
+}
+
+.btn-next {
+    display: block;
+    width: 100px;
+    margin: 20px auto 0;
+    padding: 10px;
+    background-color: #2f3e87;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+/* Custom styled date picker to look like 3 dropdowns */
+input[type="date"].custom-date {
+    padding: 8px;
+    width: 100%;
+    max-width: 280px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+}

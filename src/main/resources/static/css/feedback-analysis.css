@@ -1,0 +1,254 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fefbee;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #333;
+}
+
+h3 {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+label {
+    display: inline-block;
+    margin-right: 10px;
+    font-weight: bold;
+    color: #555;
+}
+
+input, button, textarea {
+    margin: 5px 0;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+canvas {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+}
+
+/* Header Styles */
+.header {
+    background-color: #2f3e87;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 5px solid #f3f35f;
+}
+
+.header .logo {
+    height: 50px;
+    margin-right: 15px;
+}
+
+.header .text-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.text-title{
+    font-family: 'Times New Roman',sans-serif;
+    font-size: 24px;
+    color: #ffffff;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Form Container */
+.form-box {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-header {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 4px 4px 0 0;
+}
+
+.page-indicator {
+    background-color: #ffc107;
+    color: #333;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 0 0 4px 4px;
+    margin-bottom: 20px;
+}
+
+.form-body {
+    padding: 20px;
+}
+
+.form-body h2 {
+    margin-top: 20px;
+    color: #007bff;
+}
+
+.form-body p {
+    margin: 10px 0;
+    color: #555;
+}
+
+/* Buttons */
+button {
+    width: auto;
+    padding: 10px 20px;
+    margin: 10px 5px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Select */
+select {
+    margin: 5px 0;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #fff;
+    font-size: 1rem;
+    color: #555;
+    appearance: none;
+}
+
+select:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+select option {
+    color: #333;
+    background-color: #fff;
+}
+
+canvas {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    height: auto;
+}
+
+#categoryChart {
+    width: 800px;
+    height: 400px;
+    max-width: 100%; /* Prevent overflow */
+}
+
+#questionChartsContainer {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#questionChartsContainer canvas {
+    width: 400px;
+    height: 200px;
+    max-width: 100%; /* Prevent overflow */
+}
+
+/* Center and style the total entries */
+#totalEntriesContainer {
+    text-align: center;
+    margin: 20px 0;
+}
+
+#totalEntriesLabel {
+    font-size: 1.5rem; /* Label font size */
+    font-weight: bold;
+    color: #555;
+}
+
+#totalEntries {
+    font-size: 2.5rem; /* Make the number bigger */
+    font-weight: bold;
+    color: #333;
+}
+
+#feedbackTable th:nth-child(1),
+#feedbackTable td:nth-child(1) {
+    width: 30%;
+}
+
+#feedbackTable th:nth-child(2),
+#feedbackTable td:nth-child(2) {
+    width: 70%;
+}
+
+/* Table Styles */
+#feedbackTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 1rem;
+    text-align: left;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#feedbackTable th, #feedbackTable td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+}
+
+#feedbackTable th {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+#feedbackTable tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#feedbackTable tr:hover {
+    background-color: #f1f1f1;
+}
+
+#feedbackTable td {
+    color: #555;
+}

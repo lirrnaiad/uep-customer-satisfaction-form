@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UEP Feedback Form</title>
+    <link rel="stylesheet" href="/css/personaldetails.css">
+</head>
+<body>
+
+<!-- Header Logo and text -->
+<div class="header">
+    <img src="/img/UEPLogo.png" alt="UEP Logo" class="logo title">
+    <b class="text-title">UEP Feedback Form</b>
+</div>
+
+<!-- Form Container -->
+<div class="form-box">
+
+    <!-- Blue Form Header -->
+    <div class="form-header">
+        CUSTOMER SATISFACTION FEEDBACK FORM
+    </div>
+
+    <!-- Page and Section Info(Yellow color) -->
+    <div class="page-indicator">
+        <span>Client’s Details</span>
+        <span>■ Page 1 of 2</span>
+    </div>
+
+    <!-- Form Body -->
+    <div class="form-body">
+        <form th:action="@{/feedback/personal-details}" method="post" th:object="${feedbackEntry}">
+            <!-- Date Section -->
+            <label>Date: <span class="required">*</span></label>
+            <input type="date" th:field="*{dateSubmitted}" class="custom-date" required>
+
+            <!-- Division/Office Section -->
+            <label for="division">Division/Office: <span class="required">*</span></label>
+            <input type="text" id="division" th:field="*{divisionOffice}" required>
+
+            <!-- Client Name Section -->
+            <label for="clientName">Name of Client:</label>
+            <input type="text" id="clientName" th:field="*{clientName}">
+
+            <!-- Client Type Section -->
+            <label>Select one: <span class="required">*</span></label>
+            <div class="radio-group">
+                <label><input type="radio" th:field="*{clientType}" value="Internal" required> Internal (Faculty/Employees)</label>
+                <label><input type="radio" th:field="*{clientType}" value="External" required> External (students, parents, alumni, etc.)</label>
+            </div>
+
+            <!-- Address Section -->
+            <label for="address">Address: <span class="required">*</span></label>
+            <input type="text" id="address" th:field="*{address}" required>
+
+            <!-- Mobile Number Section -->
+            <label for="mobile">Mobile number: <span class="required">*</span></label>
+            <input type="tel" id="mobile" th:field="*{telMobile}" required>
+
+            <!-- Clear Link -->
+            <div class="clear-link">
+                <a href="#">Clear all</a>
+            </div>
+
+            <!-- Next Button -->
+            <button type="submit" class="btn-next">Next</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UEP Feedback Form - Page 2</title>
+  <link rel="stylesheet" href="/css/feedback.css" />
+  <script>
+    function showPopup() {
+      alert("Feedback Submitted!"); // Show the popup message
+    }
+  </script>
+</head>
+<body>
+<div class="header">
+  <img src="/img/UEPLogo.png" alt="UEP Logo" class="logo title" />
+  <b class="text-title">UEP Feedback Form</b>
+</div>
+<div class="form-container">
+  <div class="form-header">CUSTOMER SATISFACTION FEEDBACK FORM</div>
+  <div class="form-subheader">
+    <span>Feedback Form</span>
+    <span>■ Page 2 of 2</span>
+  </div>
+  <div class="form-body">
+    <p class="instruction">
+      <strong>Instructions:</strong> Please rate your experience based on the services you received.
+      <br><strong>5</strong> - Excellent
+      <br><strong>4</strong> - Very Satisfactory
+      <br><strong>3</strong> - Satisfactory
+      <br><strong>2</strong> - Fair
+      <br><strong>1</strong> - Poor
+    </p>
+
+    <form th:action="@{/feedback/service-feedback}" method="post" th:object="${feedbackEntry}" onsubmit="showPopup()">
+      <!-- Section: Service Personnel -->
+      <section>
+        <h3>Service Personnel</h3>
+        <div class="question">
+          <label>a. Personnel is/are knowledgeable about the request <br> (information, document, etc.)</label>
+          <div class="rating-group">
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[0].score}" value="5" hidden required />
+              <span>5</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[0].score}" value="4" hidden required />
+              <span>4</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[0].score}" value="3" hidden required />
+              <span>3</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[0].score}" value="2" hidden required />
+              <span>2</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[0].score}" value="1" hidden required />
+              <span>1</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label>b. Personnel is/are approachable</label>
+          <div class="rating-group">
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[1].score}" value="5" hidden required />
+              <span>5</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[1].score}" value="4" hidden required />
+              <span>4</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[1].score}" value="3" hidden required />
+              <span>3</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[1].score}" value="2" hidden required />
+              <span>2</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[1].score}" value="1" hidden required />
+              <span>1</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label>b. Personnel is/are courteous to all</label>
+          <div class="rating-group">
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[2].score}" value="5" hidden required />
+              <span>5</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[2].score}" value="4" hidden required />
+              <span>4</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[2].score}" value="3" hidden required />
+              <span>3</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[2].score}" value="2" hidden required />
+              <span>2</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[2].score}" value="1" hidden required />
+              <span>1</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Service Delivery -->
+      <section>
+        <h3>Service Delivery</h3>
+        <div class="question">
+          <label>a. Service rendered is accurate</label>
+          <div class="rating-group">
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[3].score}" value="5" hidden required/>
+              <span>5</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[3].score}" value="4" hidden required />
+              <span>4</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[3].score}" value="3" hidden required />
+              <span>3</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[3].score}" value="2" hidden required />
+              <span>2</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[3].score}" value="1" hidden required />
+              <span>1</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label>b. Service provided is complete</label>
+          <div class="rating-group">
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[4].score}" value="5" hidden required />
+              <span>5</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[4].score}" value="4" hidden required />
+              <span>4</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[4].score}" value="3" hidden required />
+              <span>3</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[4].score}" value="2" hidden required />
+              <span>2</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[4].score}" value="1" hidden required />
+              <span>1</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label>c. Service is delivered promptly</label>
+          <div class="rating-group">
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[5].score}" value="5" hidden required />
+              <span>5</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[5].score}" value="4" hidden required />
+              <span>4</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[5].score}" value="3" hidden required />
+              <span>3</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[5].score}" value="2" hidden required />
+              <span>2</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[5].score}" value="1" hidden required />
+              <span>1</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Service Facility -->
+      <section>
+        <h3>Service Facility</h3>
+        <div class="question">
+          <label>a. Office is comfortable</label>
+          <div class="rating-group">
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[6].score}" value="5" hidden required />
+              <span>5</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[6].score}" value="4" hidden required />
+              <span>4</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[6].score}" value="3" hidden required />
+              <span>3</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[6].score}" value="2" hidden required />
+              <span>2</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[6].score}" value="1" hidden required />
+              <span>1</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label>b. Office is adequately furnished</label>
+          <div class="rating-group">
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[7].score}" value="5" hidden required />
+              <span>5</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[7].score}" value="4" hidden required />
+              <span>4</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[7].score}" value="3" hidden required />
+              <span>3</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[7].score}" value="2" hidden required />
+              <span>2</span>
+            </label>
+            <label class="rating-circle">
+              <input type="radio" th:field="*{responses[7].score}" value="1" hidden required />
+              <span>1</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <label>Specific service requested:</label>
+      <textarea rows="2" th:field="*{serviceRequested.text}" placeholder="Type here..." required></textarea>
+
+      <label>Suggestions for improvement:</label>
+      <textarea rows="2" th:field="*{suggestion.text}" placeholder="Type here..."></textarea>
+
+      <!-- Pressing submit will save the feedback entry to the H2 database -->
+      <div class="form-footer">
+        <a th:href="@{/feedback/personal-details}">Back</a>
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
