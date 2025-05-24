@@ -1,3 +1,6 @@
+let categoryChartInstance = null;
+let questionChartInstances = [];
+
 async function filterFeedback() {
     try {
         const division = document.getElementById('division').value;
@@ -5,74 +8,97 @@ async function filterFeedback() {
         const startDate = document.getElementById('startDate').value;
         const endDate = document.getElementById('endDate').value;
 
-        const queryParams = new URLSearchParams({
+        const filters = {
             divisionOffice: division,
             clientType: clientType,
             startDate: startDate,
             endDate: endDate
-        });
+        };
 
-        const response = await fetch(`/api/analysis/filter?${queryParams.toString()}`);
-        if (!response.ok) throw new Error('Failed to fetch filtered feedback');
-        const data = await response.json();
+        // Fetch and update charts
+        const categoryResponse = await fetch(`/api/analysis/average-score-per-category?${new URLSearchParams(filters)}`);
+        const categoryData = await categoryResponse.json();
+        loadCategoryChart(categoryData);
 
-        console.log('Filtered Data:', data);
+        const questionResponse = await fetch(`/api/analysis/average-score-per-question?${new URLSearchParams(filters)}`);
+        const questionData = await questionResponse.json();
+        loadQuestionChart(questionData);
 
-        // Update the total entries
-        document.getElementById('totalEntries').textContent = data.length;
+        // Fetch filtered feedback entries for the table
+        const feedbackResponse = await fetch(`/api/analysis/filter?${new URLSearchParams(filters)}`);
+        const feedbackData = await feedbackResponse.json();
 
-        // Reload other analytics or charts if needed
-        loadCategoryChart();
-        loadQuestionChart();
+        // Update feedback table and total entries
+        loadFeedbackTable(filters);
+        document.getElementById('totalEntries').textContent = feedbackData.length;
     } catch (error) {
         console.error('Error filtering feedback:', error);
     }
 }
 
-async function loadAnalytics() {
+async function resetFilters() {
     try {
-        const response = await fetch('/api/analysis/analytics');
-        if (!response.ok) throw new Error('Failed to fetch analytics data');
-        const data = await response.json();
+        // Clear filter form inputs
+        document.getElementById('division').value = '';
+        document.getElementById('clientType').value = '';
+        document.getElementById('startDate').value = '';
+        document.getElementById('endDate').value = '';
 
-        // Update the total entries
-        document.getElementById('totalEntries').textContent = data.totalEntries;
+        // Fetch and reload all feedback data
+        const categoryResponse = await fetch('/api/analysis/average-score-per-category');
+        const categoryData = await categoryResponse.json();
+        loadCategoryChart(categoryData);
+
+        const questionResponse = await fetch('/api/analysis/average-score-per-question');
+        const questionData = await questionResponse.json();
+        loadQuestionChart(questionData);
+
+        const feedbackResponse = await fetch('/api/analysis/all');
+        const feedbackData = await feedbackResponse.json();
+        loadFeedbackTable(); // Reload table with all feedback entries
+        document.getElementById('totalEntries').textContent = feedbackData.length;
     } catch (error) {
-        console.error('Error loading analytics:', error);
+        console.error('Error resetting filters:', error);
     }
 }
 
-async function loadCategoryChart() {
+async function loadCategoryChart(data) {
     try {
-        const response = await fetch('/api/analysis/average-score-per-category');
-        const data = await response.json();
+        if (!data || Object.keys(data).length === 0) {
+            console.warn('No data available to load category chart.');
+            return; // Exit if data is invalid or empty
+        }
 
         const labels = Object.keys(data);
         const scores = Object.values(data);
 
-        new Chart(document.getElementById('categoryChart'), {
+        // Destroy existing chart instance if it exists
+        if (categoryChartInstance) {
+            categoryChartInstance.destroy();
+            categoryChartInstance = null; // Reset the instance to avoid reuse
+        }
+
+        // const ctx = document.getElementById('categoryChart').getContext('2d');
+        const canvas = document.getElementById('categoryChart');
+        canvas.width = 800; // Set width
+        canvas.height = 400; // Set height
+
+        const ctx = canvas.getContext('2d');
+        categoryChartInstance = new Chart(ctx, {
             type: 'bar',
             data: {
                 labels: labels,
                 datasets: [{
                     label: 'Average Score',
                     data: scores,
-                    backgroundColor: [
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
                     borderWidth: 1
                 }]
             },
             options: {
                 responsive: false,
-                maintainAspectRatio: false, // Disable aspect ratio to allow custom sizing
+                maintainAspectRatio: false,
                 scales: {
                     y: {
                         beginAtZero: true,
@@ -81,21 +107,13 @@ async function loadCategoryChart() {
                 }
             }
         });
-
-        // Set explicit size for the canvas
-        const categoryChart = document.getElementById('categoryChart');
-        categoryChart.style.width = '800px';
-        categoryChart.style.height = '400px';
     } catch (error) {
         console.error('Error loading category chart:', error);
     }
 }
 
-async function loadQuestionChart() {
+async function loadQuestionChart(data) {
     try {
-        const response = await fetch('/api/analysis/average-score-per-question');
-        const data = await response.json();
-
         const questionOrder = [
             "Personnel is/are knowledgeable about the request (information, document, etc.)",
             "Personnel is/are approachable",
@@ -113,7 +131,11 @@ async function loadQuestionChart() {
         }));
 
         const container = document.getElementById('questionChartsContainer');
-        container.innerHTML = '';
+        container.innerHTML = ''; // Clear existing charts
+
+        // Destroy existing chart instances
+        questionChartInstances.forEach(chart => chart.destroy());
+        questionChartInstances = [];
 
         sortedData.forEach(({ question, score }) => {
             const questionLabel = document.createElement('h3');
@@ -126,7 +148,7 @@ async function loadQuestionChart() {
             canvas.id = `chart-${question.replace(/\s+/g, '-')}`;
             container.appendChild(canvas);
 
-            new Chart(canvas, {
+            const chartInstance = new Chart(canvas, {
                 type: 'bar',
                 data: {
                     labels: ['Average Score'],
@@ -150,15 +172,18 @@ async function loadQuestionChart() {
                     }
                 }
             });
+
+            questionChartInstances.push(chartInstance);
         });
     } catch (error) {
         console.error('Error loading question charts:', error);
     }
 }
 
-async function loadFeedbackTable() {
+async function loadFeedbackTable(filters = {}) {
     try {
-        const response = await fetch('/api/feedback-entries');
+        const queryParams = new URLSearchParams(filters).toString();
+        const response = await fetch(`/api/analysis/filter?${queryParams}`);
         if (!response.ok) throw new Error('Failed to fetch feedback entries');
         const data = await response.json();
 
@@ -188,10 +213,27 @@ async function exportData(format) {
     a.click();
 }
 
-// Call necessary functions on page load
-document.addEventListener('DOMContentLoaded', () => {
-    loadAnalytics();
-    loadCategoryChart();
-    loadQuestionChart();
-    loadFeedbackTable();
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        // Fetch and load category chart data
+        const categoryResponse = await fetch('/api/analysis/average-score-per-category');
+        const categoryData = await categoryResponse.json();
+        loadCategoryChart(categoryData);
+
+        // Fetch and load question chart data
+        const questionResponse = await fetch('/api/analysis/average-score-per-question');
+        const questionData = await questionResponse.json();
+        loadQuestionChart(questionData);
+
+        // Fetch and update total entries
+        const totalEntriesResponse = await fetch('/api/analysis/all');
+        if (!totalEntriesResponse.ok) throw new Error('Failed to fetch total entries');
+        const totalEntries = await totalEntriesResponse.json();
+        document.getElementById('totalEntries').textContent = totalEntries.length;
+
+        // Load feedback table
+        loadFeedbackTable();
+    } catch (error) {
+        console.error('Error initializing analysis page:', error);
+    }
 });

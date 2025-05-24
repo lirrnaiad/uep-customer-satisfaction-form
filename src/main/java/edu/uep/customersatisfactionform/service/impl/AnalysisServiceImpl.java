@@ -59,11 +59,11 @@ public class AnalysisServiceImpl implements AnalysisService {
     }
 
     @Override
-    public Map<String, Double> getAverageScorePerCategory() {
+    public Map<String, Double> getAverageScorePerCategory(String divisionOffice, String clientType, LocalDate startDate, LocalDate endDate) {
         Map<String, Double> categoryScores = new HashMap<>();
-        List<FeedbackEntry> feedbackEntries = feedbackEntryRepository.findAll();
+        List<FeedbackEntry> filteredFeedback = filterFeedback(divisionOffice, clientType, startDate, endDate);
 
-        feedbackEntries.stream()
+        filteredFeedback.stream()
                 .flatMap(entry -> entry.getResponses().stream())
                 .collect(Collectors.groupingBy(
                         response -> response.getQuestion().getCategory().getName(),
@@ -75,11 +75,11 @@ public class AnalysisServiceImpl implements AnalysisService {
     }
 
     @Override
-    public Map<String, Double> getAverageScorePerQuestion() {
+    public Map<String, Double> getAverageScorePerQuestion(String divisionOffice, String clientType, LocalDate startDate, LocalDate endDate) {
         Map<String, Double> questionScores = new HashMap<>();
-        List<FeedbackEntry> feedbackEntries = feedbackEntryRepository.findAll();
+        List<FeedbackEntry> filteredFeedback = filterFeedback(divisionOffice, clientType, startDate, endDate);
 
-        feedbackEntries.stream()
+        filteredFeedback.stream()
                 .flatMap(entry -> entry.getResponses().stream())
                 .collect(Collectors.groupingBy(
                         response -> response.getQuestion().getText(),

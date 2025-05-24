@@ -11,7 +11,7 @@ public interface AnalysisService {
     List<FeedbackEntry> getAllFeedback();
     List<FeedbackEntry> filterFeedback(String divisionOffice, String clientType, LocalDate startDate, LocalDate endDate);
     Map<String, Object> getAnalytics();
-    Map<String, Double> getAverageScorePerCategory();
-    Map<String, Double> getAverageScorePerQuestion();
+    Map<String, Double> getAverageScorePerCategory(String divisionOffice, String clientType, LocalDate startDate, LocalDate endDate);
+    Map<String, Double> getAverageScorePerQuestion(String divisionOffice, String clientType, LocalDate startDate, LocalDate endDate);
     ResponseEntity<byte[]> exportData(String format);
 }

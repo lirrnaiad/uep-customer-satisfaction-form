@@ -39,13 +39,21 @@ public class AnalysisController {
     }
 
     @GetMapping("/average-score-per-category")
-    public Map<String, Double> getAverageScorePerCategory() {
-        return analysisService.getAverageScorePerCategory();
+    public Map<String, Double> getAverageScorePerCategory(
+            @RequestParam(required = false) String divisionOffice,
+            @RequestParam(required = false) String clientType,
+            @RequestParam(required = false) LocalDate startDate,
+            @RequestParam(required = false) LocalDate endDate) {
+        return analysisService.getAverageScorePerCategory(divisionOffice, clientType, startDate, endDate);
     }
 
     @GetMapping("/average-score-per-question")
-    public Map<String, Double> getAverageScorePerQuestion() {
-        return analysisService.getAverageScorePerQuestion();
+    public Map<String, Double> getAverageScorePerQuestion(
+            @RequestParam(required = false) String divisionOffice,
+            @RequestParam(required = false) String clientType,
+            @RequestParam(required = false) LocalDate startDate,
+            @RequestParam(required = false) LocalDate endDate) {
+        return analysisService.getAverageScorePerQuestion(divisionOffice, clientType, startDate, endDate);
     }
 
 
