@@ -55,6 +55,6 @@ public class FeedbackEntryController {
     @GetMapping("/export/csv")
     public ResponseEntity<byte[]> exportFeedbackToCSV() {
         List<FeedbackEntry> feedbackEntries = feedbackEntryService.getAllFeedbackEntries();
-        return analysisService.exportData("csv", feedbackEntries, "feedback_entries");
+        return analysisService.exportData("csv", feedbackEntries, "feedback");
     }
 }

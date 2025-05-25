@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintWriter;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -94,6 +95,10 @@ public class AnalysisServiceImpl implements AnalysisService {
     public ResponseEntity<byte[]> exportData(String format, List<?> data, String filename) {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 
+        // Generate the filename with the current date
+        String formattedDate = LocalDate.now().format(DateTimeFormatter.ofPattern("MM-dd-yyyy"));
+        String fullFilename = filename + "_" + formattedDate;
+
         if ("csv".equalsIgnoreCase(format)) {
             try (PrintWriter writer = new PrintWriter(outputStream)) {
                 // Write CSV headers dynamically based on data type
@@ -130,7 +135,7 @@ public class AnalysisServiceImpl implements AnalysisService {
         }
 
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + filename + "." + format)
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + fullFilename + "." + format)
                 .contentType("csv".equalsIgnoreCase(format) ? MediaType.TEXT_PLAIN : MediaType.APPLICATION_PDF)
                 .body(outputStream.toByteArray());
     }
