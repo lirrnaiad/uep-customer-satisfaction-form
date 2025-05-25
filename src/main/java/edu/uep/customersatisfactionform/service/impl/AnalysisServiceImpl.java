@@ -113,13 +113,14 @@ public class AnalysisServiceImpl implements AnalysisService {
                                     entry.getDateSubmitted(),
                                     entry.getDivisionOffice(),
                                     entry.getClientType(),
-                                    entry.getClientName(),
+                                    entry.getClientName() != null
+                                            ? "\"" + entry.getClientName().replace("\"", "\"\"") + "\""
+                                            : "",
                                     address,
                                     entry.getTelMobile(),
                                     averageScore);
                         }
                     }
-                    // Add other data types if needed
                 }
             } catch (Exception e) {
                 throw new RuntimeException("Error generating CSV", e);
