@@ -206,13 +206,17 @@ async function loadFeedbackTable(filters = {}) {
 }
 
 async function exportData(format) {
-    const response = await fetch(`/api/feedback-analysis/export?format=${format}`);
-    const blob = await response.blob();
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `feedback.${format}`;
-    a.click();
+    if (format === 'csv') {
+        window.location.href = '/api/feedback-entries/export/csv';
+    } else {
+        const response = await fetch(`/api/feedback-analysis/export?format=${format}`);
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `feedback.${format}`;
+        a.click();
+    }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {

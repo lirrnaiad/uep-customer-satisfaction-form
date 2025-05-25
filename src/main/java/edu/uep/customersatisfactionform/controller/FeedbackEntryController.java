@@ -2,6 +2,7 @@ package edu.uep.customersatisfactionform.controller;
 
 import edu.uep.customersatisfactionform.model.FeedbackEntry;
 import edu.uep.customersatisfactionform.service.FeedbackEntryService;
+import edu.uep.customersatisfactionform.service.AnalysisService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,9 +13,11 @@ import java.util.List;
 public class FeedbackEntryController {
 
     private final FeedbackEntryService feedbackEntryService;
+    private final AnalysisService analysisService;
 
-    public FeedbackEntryController(FeedbackEntryService feedbackEntryService) {
+    public FeedbackEntryController(FeedbackEntryService feedbackEntryService, AnalysisService analysisService) {
         this.feedbackEntryService = feedbackEntryService;
+        this.analysisService = analysisService;
     }
 
     @GetMapping
@@ -47,5 +50,11 @@ public class FeedbackEntryController {
     public ResponseEntity<Void> deleteFeedbackEntry(@PathVariable Long id) {
         feedbackEntryService.deleteFeedbackEntry(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/export/csv")
+    public ResponseEntity<byte[]> exportFeedbackToCSV() {
+        List<FeedbackEntry> feedbackEntries = feedbackEntryService.getAllFeedbackEntries();
+        return analysisService.exportData("csv", feedbackEntries, "feedback");
     }
 }
