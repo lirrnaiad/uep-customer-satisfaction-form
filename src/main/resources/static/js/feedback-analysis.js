@@ -222,6 +222,7 @@ function exportData(format) {
             a.download = `feedback.${format}`;
             document.body.appendChild(a);
             a.click();
+            a.remove();
             window.URL.revokeObjectURL(url);
         })
         .catch(error => {
