@@ -91,31 +91,45 @@ public class AnalysisServiceImpl implements AnalysisService {
     }
 
     @Override
-    public ResponseEntity<byte[]> exportData(String format) {
-        List<FeedbackEntry> feedbackEntries = feedbackEntryRepository.findAll();
+    public ResponseEntity<byte[]> exportData(String format, List<?> data, String filename) {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 
         if ("csv".equalsIgnoreCase(format)) {
             try (PrintWriter writer = new PrintWriter(outputStream)) {
-                writer.println("Date Submitted,Division Office,Client Type,Average Score");
-                for (FeedbackEntry entry : feedbackEntries) {
-                    double averageScore = entry.getResponses().stream()
-                            .mapToInt(response -> response.getScore())
-                            .average()
-                            .orElse(0.0);
-                    writer.printf("%s,%s,%s,%.2f%n",
-                            entry.getDateSubmitted(),
-                            entry.getDivisionOffice(),
-                            entry.getClientType(),
-                            averageScore);
+                // Write CSV headers dynamically based on data type
+                if (!data.isEmpty()) {
+                    Object firstItem = data.get(0);
+                    if (firstItem instanceof FeedbackEntry) {
+                        writer.println("Date Submitted,Division Office,Client Type,Name of Client,Address,Mobile Number,Average Score");
+                        for (FeedbackEntry entry : (List<FeedbackEntry>) data) {
+                            double averageScore = entry.getResponses().stream()
+                                    .mapToInt(Response::getScore)
+                                    .average()
+                                    .orElse(0.0);
+                            String address = entry.getAddress() != null
+                                    ? "\"" + entry.getAddress().replace("\"", "\"\"") + "\""
+                                    : "";
+                            writer.printf("%s,%s,%s,%s,%s,%s,%.2f%n",
+                                    entry.getDateSubmitted(),
+                                    entry.getDivisionOffice(),
+                                    entry.getClientType(),
+                                    entry.getClientName(),
+                                    address,
+                                    entry.getTelMobile(),
+                                    averageScore);
+                        }
+                    }
+                    // Add other data types if needed
                 }
+            } catch (Exception e) {
+                throw new RuntimeException("Error generating CSV", e);
             }
         } else if ("pdf".equalsIgnoreCase(format)) {
-            // Add PDF generation logic here (e.g., using iText or Apache PDFBox)
+            // Add PDF generation logic here
         }
 
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=feedback." + format)
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + filename + "." + format)
                 .contentType("csv".equalsIgnoreCase(format) ? MediaType.TEXT_PLAIN : MediaType.APPLICATION_PDF)
                 .body(outputStream.toByteArray());
     }

@@ -13,5 +13,5 @@ public interface AnalysisService {
     Map<String, Object> getAnalytics();
     Map<String, Double> getAverageScorePerCategory(String divisionOffice, String clientType, LocalDate startDate, LocalDate endDate);
     Map<String, Double> getAverageScorePerQuestion(String divisionOffice, String clientType, LocalDate startDate, LocalDate endDate);
-    ResponseEntity<byte[]> exportData(String format);
+    public ResponseEntity<byte[]> exportData(String format, List<?> data, String filename);
 }

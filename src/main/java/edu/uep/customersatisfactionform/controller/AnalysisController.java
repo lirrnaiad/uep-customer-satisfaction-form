@@ -59,6 +59,7 @@ public class AnalysisController {
 
     @GetMapping("/export")
     public ResponseEntity<byte[]> exportData(@RequestParam String format) {
-        return analysisService.exportData(format);
+        List<FeedbackEntry> feedbackEntries = analysisService.getAllFeedback();
+        return analysisService.exportData(format, feedbackEntries, "feedback_analysis");
     }
 }
