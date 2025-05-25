@@ -1,5 +1,6 @@
 package edu.uep.customersatisfactionform.service.impl;
 
+import com.itextpdf.layout.properties.TextAlignment;
 import edu.uep.customersatisfactionform.model.FeedbackEntry;
 import edu.uep.customersatisfactionform.model.Response;
 import edu.uep.customersatisfactionform.repository.FeedbackEntryRepository;
@@ -131,7 +132,51 @@ public class AnalysisServiceImpl implements AnalysisService {
                 throw new RuntimeException("Error generating CSV", e);
             }
         } else if ("pdf".equalsIgnoreCase(format)) {
-            // Add PDF generation logic here
+            try {
+                com.itextpdf.kernel.pdf.PdfWriter writer = new com.itextpdf.kernel.pdf.PdfWriter(outputStream);
+                com.itextpdf.kernel.pdf.PdfDocument pdfDoc = new com.itextpdf.kernel.pdf.PdfDocument(writer);
+                com.itextpdf.layout.Document document = new com.itextpdf.layout.Document(pdfDoc);
+
+                // Add title
+                document.add(new com.itextpdf.layout.element.Paragraph("Feedback Data")
+                        .setFontSize(18)
+                        .setBold()
+                        .setTextAlignment(TextAlignment.CENTER));
+
+                // Add table
+                if (!data.isEmpty()) {
+                    Object firstItem = data.get(0);
+                    if (firstItem instanceof FeedbackEntry) {
+                        com.itextpdf.layout.element.Table table = new com.itextpdf.layout.element.Table(7);
+                        table.addHeaderCell("Date Submitted");
+                        table.addHeaderCell("Division Office");
+                        table.addHeaderCell("Client Type");
+                        table.addHeaderCell("Name of Client");
+                        table.addHeaderCell("Address");
+                        table.addHeaderCell("Mobile Number");
+                        table.addHeaderCell("Average Score");
+
+                        for (FeedbackEntry entry : (List<FeedbackEntry>) data) {
+                            double averageScore = entry.getResponses().stream()
+                                    .mapToInt(Response::getScore)
+                                    .average()
+                                    .orElse(0.0);
+                            table.addCell(entry.getDateSubmitted().toString());
+                            table.addCell(entry.getDivisionOffice());
+                            table.addCell(entry.getClientType());
+                            table.addCell(entry.getClientName() != null ? entry.getClientName() : "N/A");
+                            table.addCell(entry.getAddress() != null ? entry.getAddress() : "N/A");
+                            table.addCell(entry.getTelMobile());
+                            table.addCell(String.format("%.2f", averageScore));
+                        }
+                        document.add(table);
+                    }
+                }
+
+                document.close();
+            } catch (Exception e) {
+                throw new RuntimeException("Error generating PDF", e);
+            }
         }
 
         return ResponseEntity.ok()

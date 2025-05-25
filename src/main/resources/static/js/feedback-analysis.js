@@ -205,18 +205,28 @@ async function loadFeedbackTable(filters = {}) {
     }
 }
 
-async function exportData(format) {
-    if (format === 'csv') {
-        window.location.href = '/api/feedback-entries/export/csv';
-    } else {
-        const response = await fetch(`/api/feedback-analysis/export?format=${format}`);
-        const blob = await response.blob();
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `feedback.${format}`;
-        a.click();
-    }
+function exportData(format) {
+    const url = `/api/feedback-entries/export/${format}`;
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to export data");
+            }
+            return response.blob();
+        })
+        .then(blob => {
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.style.display = "none";
+            a.href = url;
+            a.download = `feedback.${format}`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+        })
+        .catch(error => {
+            console.error("Error exporting data:", error);
+        });
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
