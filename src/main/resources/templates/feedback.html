@@ -23,6 +23,9 @@
     <span>■ Page 2 of 2</span>
   </div>
   <div class="form-body">
+    <div class="required-indicator">
+      <span class="required">*</span> Required
+    </div>
     <p class="instruction">
       <strong>Instructions:</strong> Please rate your experience based on the services you received.
       <br><strong>5</strong> - Excellent
@@ -37,7 +40,8 @@
       <section>
         <h3>Service Personnel</h3>
         <div class="question">
-          <label>a. Personnel is/are knowledgeable about the request <br> (information, document, etc.)</label>
+          <label>a. Personnel is/are knowledgeable about the request <span class="required">*</span> <br>
+            (information, document, etc.)</label>
           <div class="rating-group">
             <label class="rating-circle">
               <input type="radio" th:field="*{responses[0].score}" value="5" hidden required />
@@ -63,7 +67,7 @@
         </div>
 
         <div class="question">
-          <label>b. Personnel is/are approachable</label>
+          <label>b. Personnel is/are approachable <span class="required">*</span></label>
           <div class="rating-group">
             <label class="rating-circle">
               <input type="radio" th:field="*{responses[1].score}" value="5" hidden required />
@@ -89,7 +93,7 @@
         </div>
 
         <div class="question">
-          <label>b. Personnel is/are courteous to all</label>
+          <label>c. Personnel is/are courteous to all <span class="required">*</span></label>
           <div class="rating-group">
             <label class="rating-circle">
               <input type="radio" th:field="*{responses[2].score}" value="5" hidden required />
@@ -119,7 +123,7 @@
       <section>
         <h3>Service Delivery</h3>
         <div class="question">
-          <label>a. Service rendered is accurate</label>
+          <label>a. Service rendered is accurate <span class="required">*</span></label>
           <div class="rating-group">
             <label class="rating-circle">
               <input type="radio" th:field="*{responses[3].score}" value="5" hidden required/>
@@ -145,7 +149,7 @@
         </div>
 
         <div class="question">
-          <label>b. Service provided is complete</label>
+          <label>b. Service provided is complete <span class="required">*</span></label>
           <div class="rating-group">
             <label class="rating-circle">
               <input type="radio" th:field="*{responses[4].score}" value="5" hidden required />
@@ -171,7 +175,7 @@
         </div>
 
         <div class="question">
-          <label>c. Service is delivered promptly</label>
+          <label>c. Service is delivered promptly <span class="required">*</span></label>
           <div class="rating-group">
             <label class="rating-circle">
               <input type="radio" th:field="*{responses[5].score}" value="5" hidden required />
@@ -201,7 +205,7 @@
       <section>
         <h3>Service Facility</h3>
         <div class="question">
-          <label>a. Office is comfortable</label>
+          <label>a. Office is comfortable <span class="required">*</span></label>
           <div class="rating-group">
             <label class="rating-circle">
               <input type="radio" th:field="*{responses[6].score}" value="5" hidden required />
@@ -227,7 +231,7 @@
         </div>
 
         <div class="question">
-          <label>b. Office is adequately furnished</label>
+          <label>b. Office is adequately furnished <span class="required">*</span></label>
           <div class="rating-group">
             <label class="rating-circle">
               <input type="radio" th:field="*{responses[7].score}" value="5" hidden required />
@@ -253,13 +257,12 @@
         </div>
       </section>
 
-      <label>Specific service requested:</label>
+      <label>Specific service requested: <span class="required">*</span></label>
       <textarea rows="2" th:field="*{serviceRequested.text}" placeholder="Type here..." required></textarea>
 
       <label>Suggestions for improvement:</label>
       <textarea rows="2" th:field="*{suggestion.text}" placeholder="Type here..."></textarea>
 
-      <!-- Pressing submit will save the feedback entry to the H2 database -->
       <div class="form-footer">
         <a th:href="@{/feedback/personal-details}">Back</a>
         <button type="submit">Submit</button>

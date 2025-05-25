@@ -30,6 +30,9 @@
 
     <!-- Form Body -->
     <div class="form-body">
+        <div class="required-indicator">
+            <span class="required">*</span> Required
+        </div>
         <form th:action="@{/feedback/personal-details}" method="post" th:object="${feedbackEntry}">
             <!-- Date Section -->
             <label>Date: <span class="required">*</span></label>

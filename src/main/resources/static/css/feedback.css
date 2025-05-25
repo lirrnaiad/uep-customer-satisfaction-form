@@ -36,6 +36,18 @@ body {
     font-weight: bold;
 }
 
+.required-indicator {
+    text-align: right;
+    font-size: 14px;
+    color: red;
+    margin-bottom: 10px;
+}
+
+.required {
+    color: red;
+    font-weight: normal;
+}
+
 .form-container {
     max-width: 600px;
     margin: auto;

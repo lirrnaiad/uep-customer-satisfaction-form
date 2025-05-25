@@ -37,6 +37,18 @@ body {
     font-weight: bold;
 }
 
+.required-indicator {
+    text-align: right;
+    font-size: 14px;
+    color: red;
+    margin-bottom: 10px;
+}
+
+.required {
+    color: red;
+    font-weight: normal;
+}
+
 /* Form container */
 .form-box {
     background-color: white;
@@ -76,11 +88,6 @@ label {
     display: block;
     margin-top: 15px;
     font-weight: bold;
-}
-
-.required {
-    color: red;
-    font-weight: normal;
 }
 
 input[type="text"], input[type="date"], input[type="tel"] {
@@ -128,7 +135,7 @@ select {
     border-radius: 20px;
     cursor: pointer;
 }
-/* Custom styled date picker to look like 3 dropdowns */
+
 input[type="date"].custom-date {
     padding: 8px;
     width: 100%;
